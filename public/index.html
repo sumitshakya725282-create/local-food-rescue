@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Food Rescue</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Local Food Rescue</h1>
+      <p>Turning tonight's leftovers into tomorrow's meals.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-view="find">Find food</button>
+      <button class="tab" data-view="post">Shop: post surplus</button>
+      <button class="tab" data-view="pickup">Shop: confirm pickup</button>
+    </div>
+  </header>
+
+  <section class="impact" id="impact">
+    <div><b id="meals">0</b><span>meals saved</span></div>
+    <div><b id="kg">0</b><span>kg waste avoided</span></div>
+    <div><b id="co2">0</b><span>kg CO₂e avoided</span></div>
+  </section>
+
+  <main>
+    <section id="view-find" class="view active">
+      <div class="toolbar">
+        <label>I am a
+          <select id="claimerType"><option value="user">neighbour</option><option value="ngo">NGO</option></select>
+        </label>
+        <input id="claimerName" placeholder="Your name / NGO name">
+        <label>Radius
+          <select id="radius"><option>1</option><option>2</option><option selected>5</option><option>10</option></select> km
+        </label>
+        <button id="locate">Use my location</button>
+      </div>
+      <div class="split">
+        <div id="map"></div>
+        <ul id="list"></ul>
+      </div>
+    </section>
+
+    <section id="view-post" class="view">
+      <form id="postForm" class="card">
+        <h2>Post surplus food at closing time</h2>
+        <input name="shop" placeholder="Shop name" required>
+        <input name="title" placeholder="What is available? (e.g. Bread and buns)" required>
+        <input name="description" placeholder="Short description (optional)">
+        <div class="row">
+          <input name="quantity" type="number" min="1" placeholder="Quantity" required>
+          <select name="unit"><option>meals</option><option>pieces</option><option>loaves</option><option>boxes</option></select>
+          <input name="kgEstimate" type="number" min="0" step="0.1" placeholder="Approx kg">
+        </div>
+        <div class="row">
+          <input name="price" type="number" min="0" placeholder="Price in ₹ (0 = free)" value="0">
+          <input name="pickupMinutes" type="number" min="5" placeholder="Pickup window (minutes)" value="60" required>
+        </div>
+        <p class="hint">Click the map to set your shop location (defaults to the map centre).</p>
+        <div id="postMap"></div>
+        <button type="submit">Post now</button>
+        <p id="postMsg" class="msg"></p>
+      </form>
+    </section>
+
+    <section id="view-pickup" class="view">
+      <form id="pickupForm" class="card">
+        <h2>Confirm pickup with OTP</h2>
+        <input name="id" type="number" placeholder="Listing ID" required>
+        <input name="otp" placeholder="OTP shown by the receiver" required>
+        <button type="submit">Confirm collection</button>
+        <p id="pickupMsg" class="msg"></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "local-food-rescue",
+  "version": "0.1.0",
+  "description": "Turning tonight's leftovers into tomorrow's meals. Hackathon prototype by Team Infinite Looper.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["food-waste", "hackathon", "ngo", "surplus-food", "sustainability"],
+  "license": "MIT"
+}
