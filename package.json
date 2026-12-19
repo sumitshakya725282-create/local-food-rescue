@@ -12,5 +12,9 @@
     "node": ">=18"
   },
   "keywords": ["food-waste", "hackathon", "ngo", "surplus-food", "sustainability"],
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "@netlify/functions": "^3.0.0"
+  }
 }
